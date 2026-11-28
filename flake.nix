@@ -137,9 +137,13 @@
         _final: prev:
         prev.lib.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isx86_64) {
           blender = prev.blender.override { cudaSupport = true; };
+          ceres-solver = prev.ceres-solver.override { cudaSupport = true; };
+          frei0r = prev.frei0r.override { cudaSupport = true; };
           ollama = prev.ollama-cuda;
           obs-studio = prev.obs-studio.override { cudaSupport = true; };
           opencv4 = prev.opencv4.override { enableCuda = true; };
+          suitesparse = prev.suitesparse.override { enableCuda = true; };
+          whisper-cpp = prev.whisper-cpp.override { cudaSupport = true; };
           kdePackages = prev.kdePackages.overrideScope (
             _kfinal: kprev: {
               mlt = kprev.mlt.override { cudaSupport = true; };
