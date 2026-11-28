@@ -1,6 +1,5 @@
 [
   "ollama"
-  "gimp"
   "ffmpeg-full"
   "kdePackages.kdenlive"
   "kdePackages.mlt"

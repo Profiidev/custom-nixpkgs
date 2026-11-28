@@ -16,7 +16,6 @@ let
     "linuxPackages_latest.virtualbox"
     "gpu-screen-recorder-notification"
     "gpu-screen-recorder-ui"
-    "gimp"
     "ffmpeg-full"
     "ollama"
     "obs-studio"
