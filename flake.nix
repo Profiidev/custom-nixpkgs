@@ -112,8 +112,14 @@
             inputs.umbriel.inputs.xdg-desktop-portal-umbriel.overlays.default
           ];
 
-          localPkgs = {
-            lzbt = inputs.lanzaboote.packages.${system}.lzbt;
+          localPkgs = prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+            lzbt =
+              (import inputs.lanzaboote {
+                inherit system;
+                pkgs = prev;
+                rust-overlay = inputs.lanzaboote.inputs.rust-overlay;
+                crane = inputs.lanzaboote.inputs.crane.mkLib prev;
+              }).packages.lzbt;
           };
 
           externalPkgs = prev.lib.foldl (acc: overlay: acc // (overlay final prev)) { } externalOverlays;
@@ -126,6 +132,25 @@
             ;
           prev = (prev // externalPkgs // localPkgs);
         });
+
+      cudaOverlay =
+        _final: prev:
+        prev.lib.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isx86_64) {
+          blender = prev.blender.override { cudaSupport = true; };
+          ollama = prev.ollama-cuda;
+          ffmpeg-full = prev.ffmpeg-full.override { withCudaNVCC = true; };
+          obs-studio = prev.obs-studio.override { cudaSupport = true; };
+          kdePackages = prev.kdePackages.overrideScope (
+            _kfinal: kprev: {
+              mlt = kprev.mlt.override { cudaSupport = true; };
+            }
+          );
+          pythonPackagesExtensions = (prev.pythonPackagesExtensions or [ ]) ++ [
+            (_pfinal: pprev: {
+              opencv4 = pprev.opencv4.override { enableCuda = true; };
+            })
+          ];
+        };
 
       systems = [
         "x86_64-linux"
@@ -150,6 +175,7 @@
             };
             overlays = [
               overlay
+              cudaOverlay
             ];
           };
 
@@ -168,7 +194,10 @@
         }
       )
       // {
-        overlays.default = overlay;
+        overlays = {
+          default = overlay;
+          cuda = cudaOverlay;
+        };
 
         lanzaboote = inputs.lanzaboote;
         corona = inputs.corona;

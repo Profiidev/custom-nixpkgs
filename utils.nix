@@ -28,6 +28,7 @@ let
     "linuxPackages_latest.nvidiaPackages.latest"
     "linuxPackages_latest.nvidiaPackages.latest.settings"
     "linuxPackages_latest.nvidia_x11"
+    "lzbt"
   ];
   filterDarwinUnsupported =
     pkg: !(pkgs.stdenv.hostPlatform.isDarwin && builtins.elem pkg darwinUnsupported);
