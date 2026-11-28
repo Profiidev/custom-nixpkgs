@@ -135,21 +135,50 @@
 
       cudaOverlay =
         _final: prev:
-        prev.lib.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isx86_64) {
-          blender = prev.blender.override { cudaSupport = true; };
-          ceres-solver = prev.ceres-solver.override { cudaSupport = true; };
-          frei0r = prev.frei0r.override { cudaSupport = true; };
-          ollama = prev.ollama-cuda;
-          obs-studio = prev.obs-studio.override { cudaSupport = true; };
-          opencv4 = prev.opencv4.override { enableCuda = true; };
-          suitesparse = prev.suitesparse.override { enableCuda = true; };
-          whisper-cpp = prev.whisper-cpp.override { cudaSupport = true; };
-          kdePackages = prev.kdePackages.overrideScope (
-            _kfinal: kprev: {
-              mlt = kprev.mlt.override { cudaSupport = true; };
-            }
-          );
-        };
+        prev.lib.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isx86_64) (
+          let
+            opencv4Cuda = prev.opencv4.override { enableCuda = true; };
+            frei0rCuda = prev.frei0r.override {
+              cudaSupport = true;
+              opencv = opencv4Cuda;
+            };
+            suitesparseCuda = prev.suitesparse.override { enableCuda = true; };
+            ceresSolverCuda = prev.ceres-solver.override {
+              cudaSupport = true;
+              suitesparse = suitesparseCuda;
+            };
+            whisperCppCuda = prev.whisper-cpp.override { cudaSupport = true; };
+          in
+          {
+            blender = prev.blender.override {
+              cudaSupport = true;
+              ceres-solver = ceresSolverCuda;
+            };
+            ollama = prev.ollama-cuda;
+            obs-studio = prev.obs-studio.override { cudaSupport = true; };
+            ffmpeg-full = prev.ffmpeg-full.override {
+              frei0r = frei0rCuda;
+              whisper-cpp = whisperCppCuda;
+            };
+            pythonPackagesExtensions = (prev.pythonPackagesExtensions or [ ]) ++ [
+              (_pfinal: pprev: {
+                opencv4 = pprev.opencv4.override { enableCuda = true; };
+              })
+            ];
+            kdePackages = prev.kdePackages.overrideScope (
+              _kfinal: kprev: {
+                mlt = kprev.mlt.override {
+                  cudaSupport = true;
+                  frei0r = frei0rCuda;
+                  opencv4 = opencv4Cuda;
+                };
+                kdenlive = kprev.kdenlive.override {
+                  frei0r = frei0rCuda;
+                };
+              }
+            );
+          }
+        );
 
       systems = [
         "x86_64-linux"
