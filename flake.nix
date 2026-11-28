@@ -103,17 +103,17 @@
           system = prev.stdenv.hostPlatform.system;
 
           externalOverlays = [
+            inputs.positron.overlays.default
+            inputs.hibernation.overlays.default
+            inputs.proton.overlays.default
+            inputs.corona.overlays.default
+            inputs.aurora.overlays.default
+            inputs.umbriel.overlays.default
+            inputs.umbriel.inputs.xdg-desktop-portal-umbriel.overlays.default
           ];
 
           localPkgs = {
             lzbt = inputs.lanzaboote.packages.${system}.lzbt;
-            positron = inputs.positron.packages.${system}.default;
-            hibernation = inputs.hibernation.packages.${system}.default;
-            proton-launcher = inputs.proton.packages.${system}.default;
-            corona = inputs.corona.packages.${system}.default;
-            aurora = inputs.aurora.packages.${system}.default;
-            umbriel = inputs.umbriel.packages.${system}.default;
-            xdg-desktop-portal-umbriel = inputs.umbriel.packages.${system}.xdg-desktop-portal-umbriel;
           };
 
           externalPkgs = prev.lib.foldl (acc: overlay: acc // (overlay final prev)) { } externalOverlays;
