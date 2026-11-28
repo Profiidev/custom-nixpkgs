@@ -33,11 +33,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795871456,
-        "narHash": "sha256-v0dtNnh+xjXkYTlEsCzJzFNeAZu5QWIShiY4Xz271bI=",
+        "lastModified": 1795882946,
+        "narHash": "sha256-7FyJAuPA6wjWae/ccJqBOLzpLXvwiNvZWoxP9IdaX0w=",
         "owner": "profiidev",
         "repo": "corona",
-        "rev": "4e0540a58f5b76dacf33226a1c36734207baa0a6",
+        "rev": "f5ddc79764f987c23ffa7f4212be802aedfb2ea5",
         "type": "github"
       },
       "original": {
