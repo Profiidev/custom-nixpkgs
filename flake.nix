@@ -88,6 +88,17 @@
       url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    determinate-nix = {
+      url = "github:DeterminateSystems/nix-src";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        # only used by nix-src's own tests
+        nixpkgs-23-11.follows = "nixpkgs";
+        nixpkgs-regression.follows = "nixpkgs";
+        git-hooks-nix.follows = "git-hooks";
+      };
+    };
   };
 
   outputs =
@@ -129,6 +140,7 @@
         // (import ./overlay.nix {
           inherit
             final
+            inputs
             ;
           prev = (prev // externalPkgs // localPkgs);
         });
