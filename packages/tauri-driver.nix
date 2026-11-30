@@ -6,14 +6,14 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "tauri-driver";
-  version = "2.1.0";
+  version = "2.2.0";
 
   src = fetchCrate {
     inherit version pname;
-    hash = "sha256-Ttik3t/IUnze3SHcpH9zPS1UwW9B/V70Wvel+eBHhOE=";
+    hash = "sha256-zghidiy86BcJM/scEvX5W5P+g0+rGQEVh2bo8FSs0y8=";
   };
 
-  cargoHash = "sha256-x7cz2KLNLJRlPqahV/BwyYJcncfUyhIp6/gORhvudZI=";
+  cargoHash = "sha256-p4RZTjfFhz+mdsw16egKMLdra7wceuXZjZo7osCR7BM=";
 
   meta = {
     description = "Tauri driver";
