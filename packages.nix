@@ -18,4 +18,5 @@
   "linuxPackages_latest.nvidiaPackages.latest"
   "linuxPackages_latest.nvidiaPackages.latest.settings"
   "linuxPackages_latest.nvidia_x11"
+  "disktree"
 ]
