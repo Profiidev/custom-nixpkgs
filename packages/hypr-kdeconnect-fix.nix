@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation {
   pname = "hypr-kdeconnect-fix";
-  version = "0-unstable-2026-11-11";
+  version = "0-unstable-2026-11-28";
 
   src = fetchFromGitHub {
     owner = "gfhdhytghd";
     repo = "hypr-kdeconnect-fix";
-    rev = "9aa0b14d042d495bbb43809a860ec667eeb4b6ce";
-    hash = "sha256-ZbXf6j9wzRgaaMHkaCq53DGrDsZsZo6PtIOBL3FIOm8=";
+    rev = "df4f7852bb820d87199bff0f73d8939918cc8e34";
+    hash = "sha256-gPY5CK+PisyuwXzOmIfRFjlEs1koF+wi2ti4QH1Ay+o=";
   };
 
   strictDeps = true;
