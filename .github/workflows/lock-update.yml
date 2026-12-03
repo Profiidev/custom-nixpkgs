@@ -3,7 +3,7 @@ name: Lock Update
 on:
   workflow_dispatch:
   schedule:
-    - cron: "22 0 * * *" # Every day at 00:22 UTC
+    - cron: "0 22 * * *" # Every day at 22:00 UTC
 
 jobs:
   update-components:
