@@ -32,11 +32,11 @@
 # prebuilt dependency archives anyway and takes hours.
 stdenv.mkDerivation (finalAttrs: {
   pname = "webots";
-  version = "R2025a";
+  version = "R2027a";
 
   src = fetchurl {
     url = "https://github.com/cyberbotics/webots/releases/download/${finalAttrs.version}/webots-${finalAttrs.version}-x86-64.tar.bz2";
-    hash = "sha256-xRJ/tCBsV6WuVSPxt/Pai2cLyJJtmuCFleE58ibzjDg=";
+    hash = "sha256-QhLPL1SOEpkze8hh0QNLzfisp1tudgCEL4JEa3zyvlM=";
   };
 
   nativeBuildInputs = [
