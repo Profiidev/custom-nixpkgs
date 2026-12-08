@@ -47,7 +47,8 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           commit-message: "chore: updated flake lock and packages"
-          branch: "chore/update-flake-lock-${{ github.run_id }}"
+          # fixed branch: action updates the open PR instead of creating a new one
+          branch: "chore/update-flake-lock"
           title: "chore: update flake lock"
           body: "This PR updates the flake inputs and pinned packages to the latest versions."
           base: main
