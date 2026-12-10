@@ -26,11 +26,11 @@
 stdenv.mkDerivation rec {
   pname = "claude-desktop";
   # curl -s https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages | grep Version:
-  version = "18.57950.1";
+  version = "18.57950.2";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
-    sha256 = "sha256-g5GQqp/9aHSUqtYFGntQrs9tRxjKrlCIScIqRcY3gIg=";
+    sha256 = "sha256-3kJgefRGIEh9FZs2jTEp69a9iNl1bvnc60EEiW27uPQ=";
   };
 
   nativeBuildInputs = [
