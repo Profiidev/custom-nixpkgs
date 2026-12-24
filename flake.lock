@@ -96,11 +96,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797968092,
-        "narHash": "sha256-RXcFytHcQwI7rn7S4ynxFb9u8XcG+UlR2wDoVz+PEys=",
+        "lastModified": 1798049616,
+        "narHash": "sha256-m3pnsxUgmGv+ykWXZLOQV/yyHxjQiVsfNcuzAYAFwEY=",
         "owner": "DeterminateSystems",
         "repo": "nix-src",
-        "rev": "c0dabdd59adb831058c7f22b49976b2405a42314",
+        "rev": "96818088351ca3286902e264ca0fc09277943c66",
         "type": "github"
       },
       "original": {
@@ -281,11 +281,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797972056,
-        "narHash": "sha256-TdABrHVCPNcLvGIYOKohPVeaxNXjieiGcrfoMhhLJ+4=",
+        "lastModified": 1798055337,
+        "narHash": "sha256-FP3SXnKZxpH5t4KHQM65hs1hf92Ugq/3OejUrNbF1bs=",
         "owner": "profiidev",
         "repo": "positron",
-        "rev": "eee517393c6db9f2a32a61c02ee339896557961d",
+        "rev": "ef4e7a60f2a4acb795b791aa3f57474f840f0049",
         "type": "github"
       },
       "original": {
