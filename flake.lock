@@ -214,6 +214,31 @@
         "type": "github"
       }
     },
+    "kuiper": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nix-filter": "nix-filter_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798233926,
+        "narHash": "sha256-PbfBN9O6s83CWr0/dbq3b84u30BA6xUQtm6P5zj5iww=",
+        "owner": "profiidev",
+        "repo": "kuiper",
+        "rev": "f01163513d224760b35b52f9430b2698a0f4e527",
+        "type": "github"
+      },
+      "original": {
+        "owner": "profiidev",
+        "ref": "latest",
+        "repo": "kuiper",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -241,6 +266,21 @@
       }
     },
     "nix-filter": {
+      "locked": {
+        "lastModified": 1791915028,
+        "narHash": "sha256-/vtxTQyuha8ssLhL5a1zsHoZM8R5gwWXZNun5CG+DrQ=",
+        "owner": "numtide",
+        "repo": "nix-filter",
+        "rev": "f54d82f341662c8b5c3ae92e614fe0a8c256b995",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "nix-filter",
+        "type": "github"
+      }
+    },
+    "nix-filter_2": {
       "locked": {
         "lastModified": 1791915028,
         "narHash": "sha256-/vtxTQyuha8ssLhL5a1zsHoZM8R5gwWXZNun5CG+DrQ=",
@@ -328,6 +368,7 @@
         "flake-utils": "flake-utils",
         "git-hooks": "git-hooks",
         "hibernation": "hibernation",
+        "kuiper": "kuiper",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
         "positron": "positron",
