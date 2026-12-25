@@ -10,6 +10,7 @@
   "positron"
   "proton-launcher"
   "hibernation"
+  "kuiper"
   "corona"
   "aurora"
   "umbriel"

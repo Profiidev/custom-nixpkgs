@@ -68,6 +68,14 @@
       };
     };
 
+    kuiper = {
+      url = "github:profiidev/kuiper/latest";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
+
     corona = {
       url = "github:profiidev/corona";
       inputs = {
@@ -116,6 +124,7 @@
           externalOverlays = [
             inputs.positron.overlays.default
             inputs.hibernation.overlays.default
+            inputs.kuiper.overlays.default
             inputs.proton.overlays.default
             inputs.corona.overlays.default
             inputs.aurora.overlays.default
