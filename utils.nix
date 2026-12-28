@@ -18,7 +18,6 @@ let
     "gpu-screen-recorder-ui"
     "ffmpeg-full"
     "ollama"
-    "obs-studio"
     "kdePackages.kdenlive"
     "kdePackages.mlt"
     "claude-desktop"
