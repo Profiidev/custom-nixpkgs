@@ -176,7 +176,6 @@
               ceres-solver = ceresSolverCuda;
             };
             ollama = prev.ollama-cuda;
-            obs-studio = prev.obs-studio.override { cudaSupport = true; };
             ffmpeg-full = prev.ffmpeg-full.override {
               frei0r = frei0rCuda;
               whisper-cpp = whisperCppCuda;

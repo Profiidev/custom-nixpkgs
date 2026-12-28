@@ -3,7 +3,6 @@
   "ffmpeg-full"
   "kdePackages.kdenlive"
   "kdePackages.mlt"
-  "obs-studio"
   "python3Packages.opencv4"
   "lzbt"
   "blender"
