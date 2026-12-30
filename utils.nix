@@ -11,7 +11,6 @@ let
     "gui-scale-applet"
     "moondeck-buddy"
     "sddm-theme"
-    "nwjs"
     "virtualbox"
     "linuxPackages_latest.virtualbox"
     "gpu-screen-recorder-notification"
@@ -32,7 +31,6 @@ let
     pkg: !(pkgs.stdenv.hostPlatform.isDarwin && builtins.elem pkg darwinUnsupported);
 
   armUnsupported = [
-    "nwjs"
     "moondeck-buddy"
     "virtualbox"
     "linuxPackages_latest.virtualbox"
