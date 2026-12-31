@@ -50,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798418566,
-        "narHash": "sha256-hUnCO5qMhTlMxvS1ppVvqLJxqCBpz0xWdjDbgy/hx5Y=",
+        "lastModified": 1798666073,
+        "narHash": "sha256-dqoiSumX5A/IdktGqVSa1y8EyuzUFBFwRQW17LYVPjI=",
         "owner": "profiidev",
         "repo": "corona",
-        "rev": "783bad05f1ab24d7c7cb2c2727c80d9abd062542",
+        "rev": "6e2143e068027c21162e986662fecf5f5abde568",
         "type": "github"
       },
       "original": {
@@ -442,11 +442,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798651297,
-        "narHash": "sha256-kZK+exROakm1tU8JwkOjzKtwFogGdsIHYk2o8YgPnls=",
+        "lastModified": 1798673683,
+        "narHash": "sha256-CAOE1N7urGldwPLgA6ATlWTsBl97QRkmY+xfDNtACtY=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "ccc5d34fdfd8c70c3514472cd1f35e4de05fc272",
+        "rev": "07665af2e8e803253334158e4ec497f299f69647",
         "type": "github"
       },
       "original": {
