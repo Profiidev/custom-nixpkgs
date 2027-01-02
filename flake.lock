@@ -311,6 +311,26 @@
         "type": "github"
       }
     },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798886811,
+        "narHash": "sha256-74I+rShAzZJwYzcQip2mo6XAMWErjAT7x2dE57gwX3o=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "f1a916e90c9be99b5a7838459b579bb82b872f8b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "type": "github"
+      }
+    },
     "positron": {
       "inputs": {
         "flake-utils": [
@@ -371,10 +391,10 @@
         "kuiper": "kuiper",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
+        "pollen": "pollen",
         "positron": "positron",
         "proton": "proton",
-        "systems": "systems",
-        "umbriel": "umbriel"
+        "systems": "systems"
       }
     },
     "rust-overlay": {
@@ -431,48 +451,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
-      },
-      "locked": {
-        "lastModified": 1798840667,
-        "narHash": "sha256-S4yzAM8cq0ujMRcgaa5FKqikzUlMVrl1zSxyPr+/GJ0=",
-        "owner": "noctalia-dev",
-        "repo": "umbriel",
-        "rev": "cae3d86834c1d8e9be6a86a54b6d123c75013375",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "umbriel",
-        "type": "github"
-      }
-    },
-    "xdg-desktop-portal-umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "umbriel",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798840262,
-        "narHash": "sha256-POUo/l22uUYM36kCeq3dZKFmn1flifnzOJXFbvKRM0o=",
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
-        "rev": "5b7b7b25412405e69c6c29b83d18a128745c8cc7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
       }
     }
