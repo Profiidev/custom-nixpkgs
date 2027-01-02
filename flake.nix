@@ -92,8 +92,8 @@
       };
     };
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
+    pollen = {
+      url = "github:noctalia-dev/pollen";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -128,8 +128,20 @@
             inputs.proton.overlays.default
             inputs.corona.overlays.default
             inputs.aurora.overlays.default
-            inputs.umbriel.overlays.default
-            inputs.umbriel.inputs.xdg-desktop-portal-umbriel.overlays.default
+            # pollen flake has no overlay, build its umbriel packages against this nixpkgs
+            (
+              final: _:
+              let
+                nixDir = "${inputs.pollen}/packaging/nix";
+              in
+              {
+                pollen-toolkit = final.callPackage "${nixDir}/pollen-toolkit.nix" { };
+                umbriel = final.callPackage "${nixDir}/umbriel.nix" {
+                  rev = inputs.pollen.shortRev or "unknown";
+                };
+                xdg-desktop-portal-umbriel = final.callPackage "${nixDir}/xdg-desktop-portal-umbriel.nix" { };
+              }
+            )
           ];
 
           localPkgs = prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
@@ -249,7 +261,7 @@
         lanzaboote = inputs.lanzaboote;
         corona = inputs.corona;
         aurora = inputs.aurora;
-        umbriel = inputs.umbriel;
+        pollen = inputs.pollen;
       }
     );
 }
